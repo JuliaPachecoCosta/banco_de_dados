@@ -23,21 +23,44 @@ VALUE ('Orgulho e Preconceito', '9788544001820', 1813, 2);
 -- Consultas ao banco de dados:
 
 -- Selecionar todos os livros
+SELECT * FROM livros;
+
+SELECT Cat.nome, L.titulo
+FROM livros AS L
+JOIN categorias AS Cat
+ON Cat.id = L.categoria_id
+
+--Selecionar livros lançados a partir de 1950
+SELECT * FROM livros
+WHERE ano >= 1950
+ORDER BY ano;
+-- OU 
+SELECT Cat.nome, L.titulo, L.ano
+FROM livros AS L
+JOIN categorias AS Cat
+ON Cat.id = L.categoria_id
+WHERE L.ano >= 1950;
 
 -- Selecionar livros com informações de categoria
 -- UPDATE (U)
 
+
 -- Atualização de registros:
 
 -- Atualizando o ano de um livro
+UPDATE livros
+SET ano = 1952
+WHERE id = 1;
 
 -- DELETE (D)
 
 -- Exclusão de registros:
 
 -- Removendo um livro específico
+DELETE FROM livros
+WHERE id = 1;
 
--- Exercício Extra categoria
+-- Exercício Extra - categoria
 
 INSERT INTO categorias (nome, descricao)
 VALUE ('Fantasia', 'Envolve elementos mágicos e mundos imaginários.');
@@ -59,7 +82,7 @@ VALUE ('Acadêmico', 'Aborda temas de conhecimento específico.');
 
 
 
--- Exercício Extra livros
+-- Exercício Extra - livros
 
 INSERT INTO livros (titulo,isbn,ano,categoria_id)
 VALUE ('A Rainha Vermelha', '9783551583260', 2015, 3);

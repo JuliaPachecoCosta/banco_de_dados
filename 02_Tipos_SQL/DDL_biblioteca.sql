@@ -25,5 +25,4 @@ CREATE TABLE categorias (
 -- Assim: Um livro TEM uma categoria || Uma categoria PODE TER de 0 a n livros
 ALTER TABLE livros 
 ADD CONSTRAINT fk_livros_categorias 
-FOREIGN KEY (categoria_id) 
-REFERENCES categorias(id);
+FOREIGN KEY (categoria_id) REFERENCES categorias(id);
